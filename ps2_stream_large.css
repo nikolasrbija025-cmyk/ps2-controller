@@ -1,0 +1,312 @@
+/*
+  PS2-style gray controller skin for Gamepad Viewer
+  Built for large stream use.
+
+  Usage:
+  1) In Gamepad Viewer choose Xbox One skin (s=1) and Player 1 (p=1).
+  2) Host this CSS at a public HTTPS URL (GitHub Pages works well).
+  3) Use: https://gamepadviewer.com/?p=1&s=1&css=YOUR_PUBLIC_CSS_URL&sc=1
+
+  Mapping used:
+  A = Cross, B = Circle, X = Square, Y = Triangle
+  LB = L1, RB = R1, LT = L2, RT = R2
+  Back = Select, Start = Start
+  LS/RS = L3/R3
+*/
+
+.controller.custom {
+  position: relative;
+  width: 1400px;
+  height: 760px;
+  background: transparent !important;
+  filter: drop-shadow(0 20px 35px rgba(0,0,0,.35));
+}
+
+.custom * {
+  box-sizing: border-box;
+  image-rendering: auto;
+}
+
+/* Base body */
+.controller.custom::before {
+  content: "";
+  position: absolute;
+  inset: 110px 210px 70px 210px;
+  border-radius: 220px 220px 260px 260px / 170px 170px 260px 260px;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255,255,255,.18) 0 11%, transparent 12%),
+    linear-gradient(180deg, #bcbcbc 0%, #9e9e9e 18%, #858585 54%, #727272 100%);
+  box-shadow:
+    inset 0 18px 30px rgba(255,255,255,.28),
+    inset 0 -22px 35px rgba(0,0,0,.22),
+    0 30px 45px rgba(0,0,0,.25);
+}
+
+/* Handles */
+.controller.custom::after {
+  content: "";
+  position: absolute;
+  left: 70px;
+  right: 70px;
+  top: 210px;
+  bottom: 10px;
+  background:
+    radial-gradient(ellipse at 17% 55%, #8d8d8d 0 24%, transparent 25%),
+    radial-gradient(ellipse at 83% 55%, #8d8d8d 0 24%, transparent 25%),
+    radial-gradient(ellipse at 17% 55%, rgba(255,255,255,.22) 0 17%, transparent 18%),
+    radial-gradient(ellipse at 83% 55%, rgba(255,255,255,.22) 0 17%, transparent 18%);
+  filter: blur(2px);
+  opacity: .95;
+  pointer-events: none;
+}
+
+/* Hide default labels/quadrants if present */
+.custom .meta,
+.custom .quadrant,
+.custom .touchpad,
+.custom .fstick {
+  display: none !important;
+}
+
+/* Triggers / shoulders */
+.custom .triggers,
+.custom .bumpers {
+  position: absolute;
+  left: 250px;
+  width: 900px;
+}
+
+.custom .bumpers {
+  top: 60px;
+  height: 46px;
+}
+
+.custom .bumper {
+  position: absolute;
+  width: 220px;
+  height: 42px;
+  border-radius: 28px 28px 12px 12px;
+  background: linear-gradient(180deg, #c7c7c7 0%, #a1a1a1 50%, #7b7b7b 100%);
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.3), inset 0 -8px 12px rgba(0,0,0,.2);
+  opacity: 1;
+}
+.custom .bumper.left { left: 0; }
+.custom .bumper.right { right: 0; }
+.custom .bumper.pressed {
+  transform: translateY(3px);
+  filter: brightness(.88);
+}
+
+.custom .triggers {
+  top: 15px;
+  height: 56px;
+}
+
+.custom .trigger {
+  position: absolute;
+  width: 205px;
+  height: 48px;
+  border-radius: 26px 26px 10px 10px;
+  background: linear-gradient(180deg, #b9b9b9 0%, #969696 55%, #6d6d6d 100%);
+  box-shadow: inset 0 5px 9px rgba(255,255,255,.22), inset 0 -8px 10px rgba(0,0,0,.18);
+  opacity: .55;
+}
+.custom .trigger.left { left: 18px; }
+.custom .trigger.right { right: 18px; }
+.custom .trigger.pressed {
+  opacity: 1;
+  filter: brightness(.82);
+}
+
+/* D-pad */
+.custom .dpad {
+  position: absolute;
+  width: 175px;
+  height: 175px;
+  left: 270px;
+  top: 315px;
+}
+
+.custom .face {
+  position: absolute;
+  background: linear-gradient(180deg, #7e7e7e 0%, #5e5e5e 100%);
+  box-shadow: inset 0 4px 8px rgba(255,255,255,.14), inset 0 -4px 8px rgba(0,0,0,.25);
+}
+.custom .face.up,
+.custom .face.down {
+  width: 56px;
+  height: 72px;
+  left: 59px;
+}
+.custom .face.left,
+.custom .face.right {
+  width: 72px;
+  height: 56px;
+  top: 59px;
+}
+.custom .face.up { top: 0; border-radius: 12px 12px 6px 6px; }
+.custom .face.down { bottom: 0; border-radius: 6px 6px 12px 12px; }
+.custom .face.left { left: 0; border-radius: 12px 6px 6px 12px; }
+.custom .face.right { right: 0; border-radius: 6px 12px 12px 6px; }
+.custom .face.pressed {
+  filter: brightness(1.25);
+  transform: translateY(2px);
+}
+
+/* Center buttons */
+.custom .arrows {
+  position: absolute;
+  width: 210px;
+  height: 44px;
+  left: 595px;
+  top: 365px;
+}
+.custom .back,
+.custom .start {
+  position: absolute;
+  width: 74px;
+  height: 26px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #9d9d9d 0%, #6f6f6f 100%);
+  box-shadow: inset 0 3px 5px rgba(255,255,255,.18), inset 0 -4px 6px rgba(0,0,0,.22);
+}
+.custom .back { left: 8px; }
+.custom .start { right: 8px; }
+.custom .back::after,
+.custom .start::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 12px/1 Arial, sans-serif;
+  color: rgba(25,25,25,.6);
+  letter-spacing: 1px;
+}
+.custom .back::after { content: "SELECT"; }
+.custom .start::after { content: "START"; }
+.custom .back.pressed,
+.custom .start.pressed {
+  filter: brightness(1.18);
+  transform: translateY(2px);
+}
+
+/* Analog sticks */
+.custom .sticks {
+  position: absolute;
+  width: 420px;
+  height: 140px;
+  left: 490px;
+  top: 470px;
+}
+.custom .stick {
+  position: absolute;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 45%, #8d8d8d 0 24%, #5f5f5f 25% 42%, #2f2f2f 43% 58%, #6a6a6a 59% 70%, #4b4b4b 71% 100%);
+  box-shadow: inset 0 5px 10px rgba(255,255,255,.12), 0 4px 8px rgba(0,0,0,.22);
+}
+.custom .stick.left { left: 0; top: 0; }
+.custom .stick.right { right: 0; top: 0; }
+.custom .stick.pressed {
+  box-shadow: 0 0 0 8px rgba(255,255,255,.08), inset 0 5px 10px rgba(255,255,255,.12), 0 4px 8px rgba(0,0,0,.22);
+  filter: brightness(1.16);
+}
+
+/* Face buttons area */
+.custom .abxy {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  right: 275px;
+  top: 300px;
+}
+
+.custom .button {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #9e9e9e 0%, #737373 100%);
+  box-shadow: inset 0 4px 8px rgba(255,255,255,.18), inset 0 -5px 9px rgba(0,0,0,.24), 0 4px 8px rgba(0,0,0,.14);
+}
+.custom .button::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 28px/1 Arial, sans-serif;
+}
+.custom .x { left: 0; top: 64px; }
+.custom .y { left: 64px; top: 0; }
+.custom .a { left: 64px; top: 128px; }
+.custom .b { right: 0; top: 64px; }
+
+/* PS2 labels */
+.custom .x::after { content: "□"; color: #d772ff; text-shadow: 0 0 6px rgba(215,114,255,.22); }
+.custom .y::after { content: "△"; color: #39c25e; text-shadow: 0 0 6px rgba(57,194,94,.22); }
+.custom .a::after { content: "✕"; color: #4aa3ff; text-shadow: 0 0 6px rgba(74,163,255,.22); }
+.custom .b::after { content: "○"; color: #ff625a; text-shadow: 0 0 6px rgba(255,98,90,.22); }
+
+.custom .button.pressed {
+  filter: brightness(1.18);
+  transform: translateY(3px) scale(.97);
+}
+
+/* Digital trigger buttons, in case the selected profile uses them */
+.custom .trigger-button.left,
+.custom .trigger-button.right {
+  position: absolute;
+  top: 118px;
+  width: 96px;
+  height: 30px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #9a9a9a 0%, #6d6d6d 100%);
+  opacity: .95;
+}
+.custom .trigger-button.left { left: 268px; }
+.custom .trigger-button.right { right: 268px; }
+.custom .trigger-button.left::after,
+.custom .trigger-button.right::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 15px/1 Arial, sans-serif;
+  color: rgba(25,25,25,.7);
+}
+.custom .trigger-button.left::after { content: "L2"; }
+.custom .trigger-button.right::after { content: "R2"; }
+.custom .trigger-button.left.pressed,
+.custom .trigger-button.right.pressed {
+  filter: brightness(1.2);
+  transform: translateY(2px);
+}
+
+/* Optional labels for shoulder buttons */
+.custom .bumper.left::after,
+.custom .bumper.right::after,
+.custom .trigger.left::after,
+.custom .trigger.right::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 18px/1 Arial, sans-serif;
+  color: rgba(20,20,20,.6);
+  letter-spacing: 1px;
+}
+.custom .bumper.left::after { content: "L1"; }
+.custom .bumper.right::after { content: "R1"; }
+.custom .trigger.left::after { content: "L2"; }
+.custom .trigger.right::after { content: "R2"; }
+
+/* Better OBS cropping area */
+html, body {
+  background: transparent !important;
+}
